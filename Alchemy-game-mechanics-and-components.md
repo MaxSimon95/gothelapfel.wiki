@@ -33,6 +33,9 @@ Not yet implemented / ideas
 ## Methods
 ingredientTypes do not have any methods. They're always objects in other components' actors without them doing anything on their own really.
 
+## How to Add another IngredientType
+Add a new GameObject in the AlchemyEngine>IngredientTypes part of the scene and fill in all necessary information.
+
 ***
 
 # AlchemyReactions (Not yet implemented)
@@ -58,6 +61,8 @@ AlchemyReactions tell us how ingredienttypes relate to each other. Every Alchemy
 * min demonic presence/curse (requires a certain amount of occult energy present in the house) 
 * max demonic presence/curse
 
+## How to Add another AlchemyReaction
+Add a new GameObject in the AlchemyEngine>AlchemyReactions part of the scene and fill in all necessary information.
 ***
 
 # InventoryItems
@@ -73,7 +78,34 @@ InventoryItems serve to make ingredientTypes accessible and moveable by the play
 * `AddIngredient(IngredientType ingredientType, int amount)` --> used to add a certain amount of an ingredientType into it
 * `AddIngredientAndUpdate(IngredientType ingredientType, int amount)` --> calls `AddIngredient(IngredientType ingredientType, int amount)` and `UpdateItemContent()`
 
-
+## How to Add another InventoryItem
+This is not necessary. 
 ***
 
 # AlchemyContainers
+
+AlchemyContainers are locations besides the inventoryitems where ingredients can be placed inside and reactions can take place (e.g. cauldron, freezer, pentagram). In many ways AlchemyContainers are very similar to InventoryItems, which reflects in their attributes and methods.
+
+## Attributes
+* List <IngredientTypes> `IngredientTypes`
+* List <int> `IngredientTypeAmounts`
+
+## Public Methods
+* `UpdateContent()`  It calls the private methods `MergeIdenticalIngredients()`, `DeleteIngredientIfEmpty()`
+* `AddIngredient(IngredientType ingredientType, int amount)` --> used to add a certain amount of an ingredientType into it
+* `AddIngredientAndUpdate(IngredientType ingredientType, int amount)` --> calls `AddIngredient(IngredientType ingredientType, int amount)` and `UpdateItemContent()`
+
+## UI involvement
+Things get more complete when looking at how AlchemyContainers are attached to other UI elements and corresponding methods:
+* `TransferIntoContainer` --> Method used to transfer IngredientTypes out of an InventoryItem into an AlchemyContainer
+* `TransferOutOfContainer` --> Method used to transfer IngredientTypes out of the AlchemyContainer into an existing InventoryItem or into an empty InventorySlot and thereby creating a new InventoryItem inside it.
+
+## How to add a new AlchemyContainer (e.g. a fridge)
+Changes need to be made in both the scene and the UI.
+1. UI: Duplicate an existing CanvasAlchemyContainerView (one that atleast closely resembles what you're going for with the new container) e.g. CanvasCauldronView
+2. UI: Rename all the copied GameObjects in this Canvas including the Canvas itself (--> CanvasFridgeView)
+3. UI: Go to ButtonTransferIntoContainer and assign the correct container (alchemyContainer) gameObject in the inspector (--> PanelFridge)
+4. UI: Do the same for the ButtonTransferOutOfContainer
+5. Scene: Duplicate an Existing object in the scene that opens an alchemy container view (e.g. the cauldron image) and move it whereever you want
+6. Scene: Rename this scene object
+7. Scene: In the Inspector pull the newly created ui Canvas (CanvasFridgeView) into the containerCanvas field of this object. 
