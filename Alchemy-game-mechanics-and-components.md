@@ -104,8 +104,9 @@ Things get more complete when looking at how AlchemyContainers are attached to o
 Changes need to be made in both the scene and the UI.
 1. UI: Duplicate an existing CanvasAlchemyContainerView (one that atleast closely resembles what you're going for with the new container) e.g. CanvasCauldronView
 2. UI: Rename all the copied GameObjects in this Canvas including the Canvas itself (--> CanvasFridgeView)
-3. UI: Go to ButtonTransferIntoContainer and assign the correct container (alchemyContainer) gameObject in the inspector (--> PanelFridge)
+3. UI: Go to ButtonTransferIntoContainer and assign the correct container gameObject in the inspector (--> PanelFridge)
 4. UI: Do the same for the ButtonTransferOutOfContainer
-5. Scene: Duplicate an Existing object in the scene that opens an alchemy container view (e.g. the cauldron image) and move it whereever you want
-6. Scene: Rename this scene object
-7. Scene: In the Inspector pull the newly created ui Canvas (CanvasFridgeView) into the containerCanvas field of this object. 
+5. Go to the ButtonStepBack component and assign the correct canvas gameObject in the inspector (--> CanvasFridgeView)
+6. Scene: Duplicate an Existing object in the scene that opens an alchemy container view (e.g. the cauldron image) and move it whereever you want
+7. Scene: Rename this scene object
+8. Scene: In the Inspector pull the newly created ui Canvas (CanvasFridgeView) into the containerCanvas field of this object. 
