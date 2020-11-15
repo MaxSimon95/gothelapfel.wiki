@@ -90,6 +90,9 @@ AlchemyContainers are locations besides the inventoryitems where ingredients can
 * List <IngredientTypes> `IngredientTypes`
 * List <int> `IngredientTypeAmounts`
 
+## Not yet implemented
+* float temperature
+
 ## Public Methods
 * `UpdateContent()`  It calls the private methods `MergeIdenticalIngredients()`, `DeleteIngredientIfEmpty()`
 * `AddIngredient(IngredientType ingredientType, int amount)` --> used to add a certain amount of an ingredientType into it
