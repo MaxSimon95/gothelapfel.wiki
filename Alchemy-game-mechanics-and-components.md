@@ -38,7 +38,7 @@ Add a new GameObject in the AlchemyEngine>IngredientTypes part of the scene and 
 
 ***
 
-# AlchemyReactions (Not yet implemented)
+# AlchemyReactions (partly implemented)
 
 AlchemyReactions tell us how ingredienttypes relate to each other. Every AlchemyReaction describes exactly one possible way how a group of input ingredientTypes (e.g. 4x unicorn blood, 2x salt, 3x Dr.Pepper) can transform into a group of output ingredientTypes (1x Health Potion, 2x Ash). Furthermore each of these alchemyReactions also explains under which conditions the alchemyreaction can take place. As long as all of these are met and the necessary ingredients are present, the alchemyReaction can take place anytime and anywhere (both in inventoryItems and in AlchemyContainers).
 
@@ -51,9 +51,10 @@ AlchemyReactions tell us how ingredienttypes relate to each other. Every Alchemy
 * List <int> `outputIngredientAmounts`
 
 ## Vague ideas for conditions for alchemyReactions
-* min temperature
-* max temperature
+* IMPLEMENTED: min temperature
+* IMPLEMENTED: max temperature
 * min pressure
+* max pressure
 * inside a specific alchemyContainer 
 * active moonphase 
 * exposed to the sun/moon/a specific weather condition
