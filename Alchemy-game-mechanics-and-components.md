@@ -57,10 +57,12 @@ AlchemyReactions tell us how ingredienttypes relate to each other. Every Alchemy
 * max pressure
 * inside a specific alchemyContainer 
 * active moonphase 
-* exposed to the sun/moon/a specific weather condition
+* exposed to light: darkness / irrelevant / sunshine / moonlight
+* exposed to specific weather condition
 * specific time of the day/week/year
 * min demonic presence/curse (requires a certain amount of occult energy present in the house) 
 * max demonic presence/curse
+* ventilation: RECUCED_AIR, REGULAR_AIR, INCREASED_AIR,
 
 ## How to Add another AlchemyReaction
 Add a new GameObject in the AlchemyEngine>AlchemyReactions part of the scene and fill in all necessary information.
