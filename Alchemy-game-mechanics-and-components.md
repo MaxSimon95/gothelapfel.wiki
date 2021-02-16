@@ -53,8 +53,7 @@ AlchemyReactions tell us how ingredienttypes relate to each other. Every Alchemy
 ## Vague ideas for conditions for alchemyReactions
 * IMPLEMENTED: min temperature
 * IMPLEMENTED: max temperature
-* min pressure
-* max pressure
+* pressure: irrelevant / increased pressure
 * inside a specific alchemyContainer 
 * active moonphase 
 * exposed to light: darkness / irrelevant / sunshine / moonlight
